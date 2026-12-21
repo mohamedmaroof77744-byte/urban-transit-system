@@ -54,7 +54,7 @@ private:
 public:
     UrbanTransitSystem() : ticketCount(0), tripArrCount(0) {}
 
-    // --- إدارة المحطات (DoublyLinkedList) ---
+//DoublyLinkedList stations
     void addStationEnd(int id, const string& name, int orderIndex) {
         stations.append(Station(id, name, orderIndex));
         cout << "Station added to end of route." << endl;
@@ -84,7 +84,7 @@ public:
         stations.printBackward();
     }
 
-    // --- إدارة الرحلات (AVLTree) ---
+    // trip AVLTree
     void addTrip(int tripId, const string& routeName, const string& departureTime, double fare, int seats) {
         Trip newTrip(tripId, routeName, departureTime, fare, seats);
         trips.insert(newTrip);
@@ -127,7 +127,7 @@ public:
         trips.inorder();
     }
 
-    // --- حجز التذاكر والطابور (Queue) + السجل والتراجع (Stack) ---
+    // booking queue and action history Stack
     void bookTicket(int ticketId, const string& passengerName, int tripId) {
         Trip key(tripId, "", "", 0.0, 0);
         Trip targetTrip;
@@ -175,7 +175,7 @@ public:
         try {
             Ticket last = actionHistory.pop();
 
-            // لو كانت آخر عملية حجز، نرجّع المقعد للرحلة ونعلّم التذكرة Cancelled
+            // undo Cancelled
             if (last.status == "Booked") {
                 last.status = "Cancelled";
                 recordTicket(last);
@@ -201,7 +201,7 @@ public:
         actionHistory.display();
     }
 
-    // --- التحليلات والفرز والفلترة (TransitAnalytics) ---
+    // filter and sort TransitAnalytic
     void showTripsByFareThenTime() {
         if (tripArrCount == 0) {
             cout << "No trips available to sort." << endl;

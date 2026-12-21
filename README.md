@@ -47,10 +47,6 @@ AVLTree.h                Trip index sorted by ID
 Queue.h                  Booking queue
 Stack.h                  Undo history
 TransitAnalytics.h       Sorting and reporting helpers
-DESIGN.md                Full design document
-```
 
-## Design document
 
-See [`DESIGN.md`](DESIGN.md) for the requirements, class diagrams, data
-structure specifications, complexity tables and test plan.
+

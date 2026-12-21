@@ -55,7 +55,7 @@ public:
 
     T dequeue() {
         if (isEmpty()) {
-            throw runtime_error("Queue is empty. Nothing to dequeue.");
+            throw runtime_error("Queue is empty");
         }
         QueueNode<T>* temp = frontPtr;
         T removedData = temp->data;

@@ -22,7 +22,7 @@ public:
     }
 
     void display() const {
-        cout << "[Station #" << stationId << "] " << name
+        cout << "[Station " << stationId << "] " << name
              << " (Order: " << orderIndex << ")" << endl;
     }
 };

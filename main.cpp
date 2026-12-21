@@ -13,17 +13,17 @@ void seedSampleData(UrbanTransitSystem& sys) {
     sys.addStationEnd(1, "6th of October", 1);
     sys.addStationEnd(2, "Mall of Egypt", 2);
     sys.addStationEnd(3, "Smart Village", 3);
-    sys.addStationEnd(4, "Dokki", 4);
+    sys.addStationEnd(4, "New cairo", 4);
 
-    sys.addTrip(101, "October - Dokki", "07:30", 25.0, 35);
-    sys.addTrip(102, "October - Smart Village", "07:30", 25.0, 35);
-    sys.addTrip(103, "October - Ramses", "08:15", 40.0, 20);
-    sys.addTrip(104, "Zayed - Maadi", "09:00", 50.0, 45);
+    sys.addTrip(101, "October - District5", "07:30", 60.0, 12);
+    sys.addTrip(102, "October - Smart Village", "07:30", 25.0, 12);
+    sys.addTrip(103, "October - Ramses", "08:15", 30.0, 20);
+    sys.addTrip(104, "Zayed - Maadi", "09:00", 50.0, 10);
 }
 
 void printMenu() {
     cout << "\n================ URBAN TRANSIT SYSTEM ================" << endl;
-    cout << "1.  Add Station (End)" << endl;
+    cout << "1.  Add Station " << endl;
     cout << "2.  Display Stations (Forward)" << endl;
     cout << "3.  Display Stations (Backward)" << endl;
     cout << "4.  Add Trip" << endl;
@@ -58,7 +58,7 @@ int main() {
         clearInput();
 
         if (choice == 0) {
-            cout << "Exiting UrbanTransitSystem. Goodbye!" << endl;
+            cout << "Exiting UrbanTransitSystem. Goodbye" << endl;
             break;
         }
 
@@ -84,7 +84,7 @@ int main() {
                 double fare;
                 cout << "Trip ID: "; cin >> id; clearInput();
                 cout << "Route Name: "; getline(cin, route);
-                cout << "Departure Time (e.g. 08:30): "; getline(cin, time);
+                cout << "Departure Time (08:30): "; getline(cin, time);
                 cout << "Fare: "; cin >> fare;
                 cout << "Available Seats: "; cin >> seats; clearInput();
                 sys.addTrip(id, route, time, fare, seats);

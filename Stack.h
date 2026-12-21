@@ -48,7 +48,7 @@ public:
 
     T pop() {
         if (isEmpty()) {
-            throw runtime_error("Stack is empty. Nothing to pop.");
+            throw runtime_error("Stack is empty");
         }
         StackNode<T>* temp = topPtr;
         T poppedData = temp->data;

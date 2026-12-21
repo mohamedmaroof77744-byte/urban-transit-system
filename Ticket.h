@@ -24,8 +24,8 @@ public:
     }
 
     void display() const {
-        cout << "[Ticket #" << ticketId << "] Passenger: " << passengerName
-             << " | Trip #" << tripId
+        cout << "[Ticket " << ticketId << "] Passenger: " << passengerName
+             << " | Trip " << tripId
              << " | Price: " << price
              << " | Status: " << status << endl;
     }

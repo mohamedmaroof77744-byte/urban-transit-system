@@ -72,7 +72,7 @@ private:
         updateHeight(node);
         int bf = getBalanceFactor(node);
 
-        // Left Heavy
+        // Left 
         if (bf > 1) {
             if (getBalanceFactor(node->left) < 0) {
                 node->left = rotateLeft(node->left);
@@ -80,7 +80,7 @@ private:
             return rotateRight(node);
         }
 
-        // Right Heavy
+        // Right 
         if (bf < -1) {
             if (getBalanceFactor(node->right) > 0) {
                 node->right = rotateRight(node->right);
@@ -101,7 +101,7 @@ private:
         } else if (node->data < val) {
             node->right = insertHelper(node->right, val);
         } else {
-            // نفس الكود/القيمة: نحدث البيانات
+        
             node->data = val;
             return node;
         }
@@ -125,7 +125,7 @@ private:
         } else if (node->data < val) {
             node->right = removeHelper(node->right, val);
         } else {
-            // وجدنا العنصر المطلوب حذفه
+           
             if (node->left == nullptr || node->right == nullptr) {
                 TreeNode<T>* temp = node->left ? node->left : node->right;
                 if (temp == nullptr) {
