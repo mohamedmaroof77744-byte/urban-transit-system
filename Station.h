@@ -10,19 +10,42 @@ public:
     int orderIndex;
 
     Station() : stationId(0), name(""), orderIndex(0) {}
-    Station(int id, string n, int order)
-        : stationId(id), name(n), orderIndex(order) {}
+
+    Station(int id, const string& n, int order)
+        : stationId(id), name(n), orderIndex(order) {
+        if (stationId < 0) {
+            stationId = 0;
+        }
+        if (orderIndex < 0) {
+            orderIndex = 0;
+        }
+    }
+
+    bool isValid() const {
+        return stationId > 0 && !name.empty() && orderIndex >= 0;
+    }
 
     bool operator==(const Station& other) const {
         return stationId == other.stationId;
     }
 
+    bool operator!=(const Station& other) const {
+        return !(*this == other);
+    }
+
     bool operator<(const Station& other) const {
-        return orderIndex < other.orderIndex;
+        if (orderIndex != other.orderIndex) {
+            return orderIndex < other.orderIndex;
+        }
+        return stationId < other.stationId;
+    }
+
+    bool operator>(const Station& other) const {
+        return other < *this;
     }
 
     void display() const {
-        cout << "[Station " << stationId << "] " << name
+        cout << "[Station #" << stationId << "] " << name
              << " (Order: " << orderIndex << ")" << endl;
     }
 };

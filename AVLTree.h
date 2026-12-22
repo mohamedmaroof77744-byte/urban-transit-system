@@ -1,8 +1,3 @@
-#pragma once
-#include <iostream>
-#include <algorithm>
-using namespace std;
-
 template <typename T>
 class TreeNode {
 public:
@@ -15,7 +10,7 @@ public:
         data = val;
         left = nullptr;
         right = nullptr;
-        height = 1;
+        height = 0;          
     }
 };
 
@@ -25,13 +20,13 @@ private:
     TreeNode<T>* root;
 
     int getHeight(TreeNode<T>* node) const {
-        if (node == nullptr) return 0;
+        if (node == nullptr) return -1;  
         return node->height;
     }
 
     int getBalanceFactor(TreeNode<T>* node) const {
         if (node == nullptr) return 0;
-        return getHeight(node->left) - getHeight(node->right);
+        return getHeight(node->right) - getHeight(node->left);  
     }
 
     void updateHeight(TreeNode<T>* node) {
@@ -71,21 +66,19 @@ private:
 
         updateHeight(node);
         int bf = getBalanceFactor(node);
-
-        // Left 
-        if (bf > 1) {
-            if (getBalanceFactor(node->left) < 0) {
+        // left heavy
+        if (bf < -1) {
+            if (getBalanceFactor(node->left) > 0) {   
                 node->left = rotateLeft(node->left);
             }
-            return rotateRight(node);
+            return rotateRight(node);                
         }
-
-        // Right 
-        if (bf < -1) {
-            if (getBalanceFactor(node->right) > 0) {
+          // right heavy
+        if (bf > 1) {
+            if (getBalanceFactor(node->right) < 0) {  
                 node->right = rotateRight(node->right);
             }
-            return rotateLeft(node);
+            return rotateLeft(node);                  
         }
 
         return node;
