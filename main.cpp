@@ -1,17 +1,14 @@
-#ifdef _WIN32
-    #ifndef NOMINMAX
-        #define NOMINMAX
-    #endif
-    #ifndef WIN32_LEAN_AND_MEAN
-        #define WIN32_LEAN_AND_MEAN
-    #endif
-    #include <windows.h>
-#endif
 #include <iostream>
 #include <string>
 #include <limits>
 #include "UrbanTransitSystem.h"
 using namespace std;
+
+const string RESET  = "\033[0m";
+const string RED    = "\033[31m";
+const string GREEN  = "\033[32m";
+const string YELLOW = "\033[33m";
+const string CYAN   = "\033[36m";
 
 void clearInput() {
     cin.clear();
@@ -22,7 +19,7 @@ void seedSampleData(UrbanTransitSystem& sys) {
     sys.addStationEnd(1, "6th of October", 1);
     sys.addStationEnd(2, "Mall of Egypt", 2);
     sys.addStationEnd(3, "Smart Village", 3);
-    sys.addStationEnd(4, "New cairo", 4);
+    sys.addStationEnd(4, "New Cairo", 4);
 
     sys.addTrip(101, "October - District5", "07:30", 60.0, 12);
     sys.addTrip(102, "October - Smart Village", "07:30", 25.0, 12);
@@ -30,126 +27,213 @@ void seedSampleData(UrbanTransitSystem& sys) {
     sys.addTrip(104, "Zayed - Maadi", "09:00", 50.0, 10);
 }
 
-void printMenu() {
-    cout << "\n================ URBAN TRANSIT SYSTEM ================" << endl;
-    cout << "1.  Add Station " << endl;
-    cout << "2.  Display Stations (Forward)" << endl;
-    cout << "3.  Display Stations (Backward)" << endl;
-    cout << "4.  Add Trip" << endl;
-    cout << "5.  Search Trip by ID" << endl;
-    cout << "6.  Display Trips Sorted by ID (AVL)" << endl;
-    cout << "7.  Book Ticket (Queue + History)" << endl;
-    cout << "8.  Board Next Passenger (Dequeue)" << endl;
-    cout << "9.  Display Booking Queue" << endl;
-    cout << "10. Undo Last Action (Pop Stack)" << endl;
-    cout << "11. Display Action History" << endl;
-    cout << "12. Sort Trips: Fare (Asc) then Time (Asc)" << endl;
-    cout << "13. Sort Trips: Seats (Desc) then Fare (Asc)" << endl;
-    cout << "14. Filter Tickets by Trip ID" << endl;
-    cout << "15. Filter Tickets by Status" << endl;
-    cout << "0.  Exit" << endl;
-    cout << "======================================================" << endl;
-    cout << "Enter choice: ";
-}
-
 int main() {
     UrbanTransitSystem sys;
     seedSampleData(sys);
 
-    int choice = -1;
+    int choice;
+    int sub;
+
     while (true) {
-        printMenu();
+        cout << CYAN << "\n================ URBAN TRANSIT SYSTEM ================" << RESET << endl;
+        cout << GREEN << "1. " << RESET << "Stations" << endl;
+        cout << GREEN << "2. " << RESET << "Trips" << endl;
+        cout << GREEN << "3. " << RESET << "Tickets & Boarding" << endl;
+        cout << GREEN << "4. " << RESET << "Analytics & Sorting" << endl;
+        cout << RED   << "0. " << RESET << "Exit" << endl;
+        cout << CYAN  << "======================================================" << RESET << endl;
+        cout << YELLOW << "Enter choice: " << RESET;
+
         if (!(cin >> choice)) {
             clearInput();
-            cout << "Invalid input. Please enter a number." << endl;
+            cout << RED << "Invalid input. Please enter a number." << RESET << endl;
             continue;
         }
         clearInput();
 
         if (choice == 0) {
-            cout << "Exiting UrbanTransitSystem. Goodbye" << endl;
+            cout << GREEN << "Goodbye!" << RESET << endl;
             break;
         }
 
         switch (choice) {
-            case 1: {
-                int id, order;
-                string name;
-                cout << "Station ID: "; cin >> id; clearInput();
-                cout << "Station Name: "; getline(cin, name);
-                cout << "Order Index: "; cin >> order; clearInput();
-                sys.addStationEnd(id, name, order);
+            case 1: { // -------- Stations Sub-Menu --------
+                while (true) {
+                    cout << CYAN << "\n--- STATIONS ---" << RESET << endl;
+                    cout << GREEN << "1. " << RESET << "Add Station" << endl;
+                    cout << GREEN << "2. " << RESET << "Display Stations (Forward)" << endl;
+                    cout << GREEN << "3. " << RESET << "Display Stations (Backward)" << endl;
+                    cout << RED   << "0. " << RESET << "Back" << endl;
+                    cout << YELLOW << "Choice: " << RESET;
+
+                    if (!(cin >> sub)) {
+                        clearInput();
+                        cout << RED << "Invalid input. Please enter a number." << RESET << endl;
+                        continue;
+                    }
+                    clearInput();
+                    if (sub == 0) break;
+
+                    switch (sub) {
+                        case 1: {
+                            int id, order;
+                            string name;
+                            cout << "Station ID: ";
+                            if (!(cin >> id)) { clearInput(); cout << RED << "Invalid ID." << RESET << endl; break; }
+                            clearInput();
+                            cout << "Station Name: "; getline(cin, name);
+                            cout << "Order Index: ";
+                            if (!(cin >> order)) { clearInput(); cout << RED << "Invalid order." << RESET << endl; break; }
+                            clearInput();
+                            sys.addStationEnd(id, name, order);
+                            break;
+                        }
+                        case 2: sys.displayStationsForward();  break;
+                        case 3: sys.displayStationsBackward(); break;
+                        default: cout << RED << "Invalid choice." << RESET << endl; break;
+                    }
+                }
                 break;
             }
-            case 2:
-                sys.displayStationsForward();
-                break;
-            case 3:
-                sys.displayStationsBackward();
-                break;
-            case 4: {
-                int id, seats;
-                string route, time;
-                double fare;
-                cout << "Trip ID: "; cin >> id; clearInput();
-                cout << "Route Name: "; getline(cin, route);
-                cout << "Departure Time (08:30): "; getline(cin, time);
-                cout << "Fare: "; cin >> fare;
-                cout << "Available Seats: "; cin >> seats; clearInput();
-                sys.addTrip(id, route, time, fare, seats);
-                break;
-            }
-            case 5: {
-                int id;
-                cout << "Enter Trip ID to search: "; cin >> id; clearInput();
-                sys.searchTrip(id);
-                break;
-            }
-            case 6:
-                sys.displayTripsSortedById();
-                break;
-            case 7: {
-                int ticketId, tripId;
-                string passenger;
-                cout << "Ticket ID: "; cin >> ticketId; clearInput();
-                cout << "Passenger Name: "; getline(cin, passenger);
-                cout << "Trip ID: "; cin >> tripId; clearInput();
-                sys.bookTicket(ticketId, passenger, tripId);
-                break;
-            }
-            case 8:
-                sys.boardNextPassenger();
-                break;
-            case 9:
-                sys.displayQueue();
-                break;
-            case 10:
-                sys.undoLastAction();
-                break;
-            case 11:
-                sys.displayHistory();
-                break;
-            case 12:
-                sys.showTripsByFareThenTime();
-                break;
-            case 13:
-                sys.showTripsBySeatsThenFare();
-                break;
-            case 14: {
-                int tripId;
-                cout << "Enter Trip ID: "; cin >> tripId; clearInput();
-                sys.filterTicketsByTrip(tripId);
+
+            case 2: { // -------- Trips Sub-Menu --------
+                while (true) {
+                    cout << CYAN << "\n--- TRIPS ---" << RESET << endl;
+                    cout << GREEN << "1. " << RESET << "Add Trip" << endl;
+                    cout << GREEN << "2. " << RESET << "Search Trip by ID" << endl;
+                    cout << GREEN << "3. " << RESET << "Display Trips Sorted by ID (AVL)" << endl;
+                    cout << RED   << "0. " << RESET << "Back" << endl;
+                    cout << YELLOW << "Choice: " << RESET;
+
+                    if (!(cin >> sub)) {
+                        clearInput();
+                        cout << RED << "Invalid input. Please enter a number." << RESET << endl;
+                        continue;
+                    }
+                    clearInput();
+                    if (sub == 0) break;
+
+                    switch (sub) {
+                        case 1: {
+                            int id, seats;
+                            string route, time;
+                            double fare;
+                            cout << "Trip ID: ";
+                            if (!(cin >> id)) { clearInput(); cout << RED << "Invalid ID." << RESET << endl; break; }
+                            clearInput();
+                            cout << "Route Name: "; getline(cin, route);
+                            cout << "Departure Time (08:30): "; getline(cin, time);
+                            cout << "Fare: ";
+                            if (!(cin >> fare)) { clearInput(); cout << RED << "Invalid fare." << RESET << endl; break; }
+                            clearInput();
+                            cout << "Available Seats: ";
+                            if (!(cin >> seats)) { clearInput(); cout << RED << "Invalid seats." << RESET << endl; break; }
+                            clearInput();
+                            sys.addTrip(id, route, time, fare, seats);
+                            break;
+                        }
+                        case 2: {
+                            int id;
+                            cout << "Enter Trip ID to search: ";
+                            if (!(cin >> id)) { clearInput(); cout << RED << "Invalid ID." << RESET << endl; break; }
+                            clearInput();
+                            sys.searchTrip(id);
+                            break;
+                        }
+                        case 3: sys.displayTripsSortedById(); break;
+                        default: cout << RED << "Invalid choice." << RESET << endl; break;
+                    }
+                }
                 break;
             }
-            case 15: {
-                string status;
-                cout << "Enter Status (Booked / Boarded / Cancelled): ";
-                getline(cin, status);
-                sys.filterTicketsByStatus(status);
+
+            case 3: { // -------- Tickets & Boarding Sub-Menu --------
+                while (true) {
+                    cout << CYAN << "\n--- TICKETS & BOARDING ---" << RESET << endl;
+                    cout << GREEN << "1. " << RESET << "Book Ticket (Queue + History)" << endl;
+                    cout << GREEN << "2. " << RESET << "Board Next Passenger (Dequeue)" << endl;
+                    cout << GREEN << "3. " << RESET << "Display Booking Queue" << endl;
+                    cout << GREEN << "4. " << RESET << "Undo Last Action (Pop Stack)" << endl;
+                    cout << GREEN << "5. " << RESET << "Display Action History" << endl;
+                    cout << RED   << "0. " << RESET << "Back" << endl;
+                    cout << YELLOW << "Choice: " << RESET;
+
+                    if (!(cin >> sub)) {
+                        clearInput();
+                        cout << RED << "Invalid input. Please enter a number." << RESET << endl;
+                        continue;
+                    }
+                    clearInput();
+                    if (sub == 0) break;
+
+                    switch (sub) {
+                        case 1: {
+                            int ticketId, tripId;
+                            string passenger;
+                            cout << "Ticket ID: ";
+                            if (!(cin >> ticketId)) { clearInput(); cout << RED << "Invalid ID." << RESET << endl; break; }
+                            clearInput();
+                            cout << "Passenger Name: "; getline(cin, passenger);
+                            cout << "Trip ID: ";
+                            if (!(cin >> tripId)) { clearInput(); cout << RED << "Invalid ID." << RESET << endl; break; }
+                            clearInput();
+                            sys.bookTicket(ticketId, passenger, tripId);
+                            break;
+                        }
+                        case 2: sys.boardNextPassenger(); break;
+                        case 3: sys.displayQueue();       break;
+                        case 4: sys.undoLastAction();     break;
+                        case 5: sys.displayHistory();     break;
+                        default: cout << RED << "Invalid choice." << RESET << endl; break;
+                    }
+                }
                 break;
             }
+
+            case 4: { // -------- Analytics Sub-Menu --------
+                while (true) {
+                    cout << CYAN << "\n--- ANALYTICS & SORTING ---" << RESET << endl;
+                    cout << GREEN << "1. " << RESET << "Sort Trips: Fare (Asc) then Time (Asc)" << endl;
+                    cout << GREEN << "2. " << RESET << "Sort Trips: Seats (Desc) then Fare (Asc)" << endl;
+                    cout << GREEN << "3. " << RESET << "Filter Tickets by Trip ID" << endl;
+                    cout << GREEN << "4. " << RESET << "Filter Tickets by Status" << endl;
+                    cout << RED   << "0. " << RESET << "Back" << endl;
+                    cout << YELLOW << "Choice: " << RESET;
+
+                    if (!(cin >> sub)) {
+                        clearInput();
+                        cout << RED << "Invalid input. Please enter a number." << RESET << endl;
+                        continue;
+                    }
+                    clearInput();
+                    if (sub == 0) break;
+
+                    switch (sub) {
+                        case 1: sys.showTripsByFareThenTime();  break;
+                        case 2: sys.showTripsBySeatsThenFare(); break;
+                        case 3: {
+                            int tripId;
+                            cout << "Enter Trip ID: ";
+                            if (!(cin >> tripId)) { clearInput(); cout << RED << "Invalid ID." << RESET << endl; break; }
+                            clearInput();
+                            sys.filterTicketsByTrip(tripId);
+                            break;
+                        }
+                        case 4: {
+                            string status;
+                            cout << "Enter Status (Booked / Boarded / Cancelled): ";
+                            getline(cin, status);
+                            sys.filterTicketsByStatus(status);
+                            break;
+                        }
+                        default: cout << RED << "Invalid choice." << RESET << endl; break;
+                    }
+                }
+                break;
+            }
+
             default:
-                cout << "Invalid choice. Try again." << endl;
+                cout << RED << "Invalid choice. Try again." << RESET << endl;
                 break;
         }
     }
