@@ -65,9 +65,15 @@ public:
     }
 
     void display() const {
-        cout << "[Trip #" << tripId << "] Route: " << routeName
+        string seatColor = "\033[32m"; // Green if seats available
+        if (availableSeats == 0) {
+            seatColor = "\033[31m";    // Red if full
+        }
+
+        cout << "\033[36m[Trip #" << tripId << "]\033[0m"
+             << " Route: " << routeName
              << " | Time: " << departureTime
              << " | Fare: " << fixed << setprecision(2) << fare << " EGP"
-             << " | Seats: " << availableSeats << endl;
+             << " | Seats: " << seatColor << availableSeats << "\033[0m" << endl;
     }
 };

@@ -45,7 +45,7 @@ public:
     }
 
     void display() const {
-        cout << "[Station #" << stationId << "] " << name
-             << " (Order: " << orderIndex << ")" << endl;
+        cout << "\033[36m[Station #" << stationId << "]\033[0m " << name
+             << " \033[90m(Order: " << orderIndex << ")\033[0m" << endl;
     }
 };

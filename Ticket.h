@@ -59,9 +59,17 @@ public:
     }
 
     void display() const {
-        cout << "[Ticket #" << ticketId << "] Passenger: " << passengerName
+        string statusColor = "\033[33m"; // Yellow for Booked
+        if (status == "Boarded") {
+            statusColor = "\033[32m";    // Green for Boarded
+        } else if (status == "Cancelled") {
+            statusColor = "\033[31m";    // Red for Cancelled
+        }
+
+        cout << "\033[36m[Ticket #" << ticketId << "]\033[0m"
+             << " Passenger: " << passengerName
              << " | Trip #" << tripId
              << " | Price: " << fixed << setprecision(2) << price << " EGP"
-             << " | Status: " << status << endl;
+             << " | Status: " << statusColor << status << "\033[0m" << endl;
     }
 };
