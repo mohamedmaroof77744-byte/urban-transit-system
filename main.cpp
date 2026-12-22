@@ -1,3 +1,12 @@
+#ifdef _WIN32
+    #ifndef NOMINMAX
+        #define NOMINMAX
+    #endif
+    #ifndef WIN32_LEAN_AND_MEAN
+        #define WIN32_LEAN_AND_MEAN
+    #endif
+    #include <windows.h>
+#endif
 #include <iostream>
 #include <string>
 #include <limits>
@@ -28,6 +37,21 @@ void seedSampleData(UrbanTransitSystem& sys) {
 }
 
 int main() {
+
+#ifdef _WIN32
+    HANDLE hOut = GetStdHandle(STD_OUTPUT_HANDLE);
+    if (hOut != INVALID_HANDLE_VALUE) {
+        DWORD dwMode = 0;
+        if (GetConsoleMode(hOut, &dwMode)) {
+            #ifndef ENABLE_VIRTUAL_TERMINAL_PROCESSING
+                #define ENABLE_VIRTUAL_TERMINAL_PROCESSING 0x0004
+            #endif
+            dwMode |= ENABLE_VIRTUAL_TERMINAL_PROCESSING;
+            SetConsoleMode(hOut, dwMode);
+        }
+    }
+#endif
+
     UrbanTransitSystem sys;
     seedSampleData(sys);
 
